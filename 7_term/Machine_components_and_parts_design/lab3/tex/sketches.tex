@@ -1,0 +1,222 @@
+﻿% !TeX root = main.tex
+% Размерные схемы; линейные размеры в мм. Условные изображения, без масштаба.
+\begingroup
+\tikzset{
+  jointpart/.style={line width=.7pt,fill=gray!7},
+  jointdim/.style={thin,<->,>=Stealth},
+  jointext/.style={thin,gray},
+  jointaxis/.style={thin,dash pattern=on 4pt off 2pt on .5pt off 2pt},
+  jointlabel/.style={fill=white,inner sep=1pt}
+}
+\newcommand{\jointsideplates}{%
+  \draw[jointpart] (0,-9) rectangle (82,0);
+  \draw[jointpart] (30,0) rectangle (92,19);
+}
+\newcommand{\jointsidedims}{%
+  \draw[jointext] (0,-9)--(0,-34) (82,-9)--(82,-34);
+  \draw[jointdim] (0,-30)--node[jointlabel] {82}(82,-30);
+  \draw[jointext] (30,19)--(30,38) (92,19)--(92,38);
+  \draw[jointdim] (30,34)--node[jointlabel] {62}(92,34);
+  \draw[jointext] (0,-9)--(-14,-9) (0,0)--(-14,0);
+  \draw[jointdim] (-10,-9)--node[left] {9}(-10,0);
+  \draw[jointext] (92,0)--(107,0) (92,19)--(107,19);
+  \draw[jointdim] (103,0)--node[right] {19}(103,19);
+}
+\newcommand{\jointplanplates}{%
+  \draw[jointpart] (0,0) rectangle (82,340);
+  \draw[jointpart,fill=white] (30,0) rectangle (92,340);
+  \draw[dashed,thin] (82,0)--(82,340);
+}
+\newcommand{\jointplanouterdims}{%
+  \draw[jointext] (92,0)--(119,0) (92,340)--(119,340);
+  \draw[jointdim] (114,0)--node[right,jointlabel] {$b=340$}(114,340);
+  \draw[jointext] (30,340)--(30,377) (82,340)--(82,377);
+  \draw[jointdim] (30,369)--node[jointlabel] {52}(82,369);
+}
+\newcommand{\jointplanfastenerdims}{%
+  \draw[jointext] (42,0)--(42,-46) (70,0)--(70,-46);
+  \draw[jointdim] (30,-34)--node[jointlabel] {12}(42,-34);
+  \draw[jointdim] (42,-34)--node[jointlabel] {28}(70,-34);
+  \draw[jointdim] (70,-34)--node[jointlabel] {12}(82,-34);
+  \foreach \y in {0,42.5,127.5,212.5,297.5,340}{%
+    \draw[jointext] (0,\y)--(-17,\y);}
+  \draw[jointdim] (-12,0)--node[left,jointlabel] {42,5}(-12,42.5);
+  \draw[jointdim] (-12,42.5)--node[left,jointlabel] {85}(-12,127.5);
+  \draw[jointdim] (-12,127.5)--node[left,jointlabel] {85}(-12,212.5);
+  \draw[jointdim] (-12,212.5)--node[left,jointlabel] {85}(-12,297.5);
+  \draw[jointdim] (-12,297.5)--node[left,jointlabel] {42,5}(-12,340);
+}
+
+\begin{landscape}
+\section{Размерные эскизы соединений}
+\label{sec:jointsketches}
+\noindent Все размеры в мм; виды схематические, без масштаба. Нагрузка $F=0\ldots4200$ Н направлена вниз.
+\par\medskip
+\noindent
+\begin{minipage}[t]{.485\linewidth}
+\centering\small\singlespacing
+\textbf{Болтовое соединение}\par
+\scriptsize Восемь болтов М8; отверстия $\varnothing9$; шайбы $\varnothing24$.\par
+\smallskip
+\begin{tikzpicture}[x=.075cm,y=.040cm,>=Stealth,font=\scriptsize]
+  \jointsideplates
+  \foreach \x in {42,70}{%
+    \draw[fill=white,line width=.6pt] (\x-4,-22) rectangle (\x+4,21);
+    \draw[fill=gray!20,line width=.6pt] (\x-12,19) rectangle (\x+12,21);
+    \draw[fill=gray!20,line width=.6pt] (\x-12,-11) rectangle (\x+12,-9);
+    \draw[fill=white,line width=.6pt] (\x-6.5,21) rectangle (\x+6.5,26);
+    \draw[fill=white,line width=.6pt] (\x-6.5,-18) rectangle (\x+6.5,-11);
+    \draw[thin] (\x-4,-20)--(\x+4,-17);
+    \draw[jointaxis] (\x,-24)--(\x,29);
+  }
+  \jointsidedims
+\end{tikzpicture}\par
+\textit{Боковой вид; по ширине видны две оси крепежа.}\par
+\smallskip
+\begin{tikzpicture}[x=.052cm,y=.012cm,>=Stealth,font=\scriptsize]
+  \jointplanplates
+  \foreach \x in {42,70}{%
+    \foreach \y in {42.5,127.5,212.5,297.5}{%
+      \draw[thin] (\x,\y) circle (12);
+      \draw[line width=.6pt] (\x,\y) circle (4.5);
+      \draw[jointaxis] (\x-15,\y)--(\x+15,\y);
+      \draw[jointaxis] (\x,\y-15)--(\x,\y+15);
+    }}
+  \jointplanouterdims
+  \jointplanfastenerdims
+\end{tikzpicture}\par
+\textit{План: два ряда по длине, четыре колонки по ширине.}\par
+\smallskip
+Координаты осей по длине: $x=42$ и $70$.\par
+Шайбы показаны наружными окружностями.
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}
+\centering\small\singlespacing
+\textbf{Заклёпочное соединение}\par
+\scriptsize Восемь заклёпок $\varnothing8$; отверстия $\varnothing8{,}2$.\par
+\smallskip
+\begin{tikzpicture}[x=.075cm,y=.040cm,>=Stealth,font=\scriptsize]
+  \jointsideplates
+  \foreach \x in {42,70}{%
+    \draw[fill=white,line width=.6pt] (\x-4,-9) rectangle (\x+4,19);
+    \draw[fill=gray!20,line width=.6pt] (\x-7,19) rectangle (\x+7,24);
+    \draw[fill=gray!20,line width=.6pt] (\x-7,-14) rectangle (\x+7,-9);
+    \draw[jointaxis] (\x,-20)--(\x,29);
+  }
+  \jointsidedims
+\end{tikzpicture}\par
+\textit{Плоские головки $\varnothing14$; толщина каждой не менее 5.}\par
+\smallskip
+\begin{tikzpicture}[x=.052cm,y=.012cm,>=Stealth,font=\scriptsize]
+  \jointplanplates
+  \foreach \x in {42,70}{%
+    \foreach \y in {42.5,127.5,212.5,297.5}{%
+      \draw[thin,fill=gray!10] (\x,\y) circle (7);
+      \draw[dashed,thin] (\x,\y) circle (4.1);
+      \draw[jointaxis] (\x-11,\y)--(\x+11,\y);
+      \draw[jointaxis] (\x,\y-13)--(\x,\y+13);
+    }}
+  \jointplanouterdims
+  \jointplanfastenerdims
+\end{tikzpicture}\par
+\textit{План; расположение осей совпадает с болтовой схемой.}\par
+\smallskip
+Координаты по ширине: $y=42{,}5$; $127{,}5$; $212{,}5$; $297{,}5$.\par
+Зажимаемая толщина пакета: $9+19=28$.
+\end{minipage}
+
+\end{landscape}
+\begin{landscape}
+\enlargethispage{25mm}
+\thispagestyle{empty}
+\AddToHookNext{shipout/foreground}{%
+  \begingroup\setlength{\unitlength}{1pt}%
+  \put(319,-814){\makebox(0,0){\normalfont\normalsize\thepage}}%
+  \endgroup}
+\vspace*{-15mm}
+\section{Размерные эскизы сварки и склейки}
+\noindent Сварные швы и клеевой слой показаны условно. Эскизы задают геометрию расчётных схем и не заменяют рабочие чертежи по ЕСКД.
+\par\medskip
+\noindent
+\begin{minipage}[t]{.485\linewidth}
+\centering\small\singlespacing
+\textbf{Сварное соединение}\par
+\scriptsize Два поперечных шва по 340; катет $k=6$, горло $a=4{,}2$.\par
+\smallskip
+\begin{tikzpicture}[x=.075cm,y=.040cm,>=Stealth,font=\scriptsize]
+  \jointsideplates
+  \draw[fill=gray!50,line width=.6pt] (24,0)--(30,0)--(30,6)--cycle;
+  \draw[fill=gray!50,line width=.6pt] (82,0)--(88,0)--(82,-6)--cycle;
+  \draw[thin,->] (14,12)--(27,3);
+  \node[above,align=center] at (13,12) {$k=6$};
+  \draw[thin,->] (101,-17)--(85,-2);
+  \node[right] at (101,-17) {$k=6$};
+  \jointsidedims
+\end{tikzpicture}\par
+\textit{Боковой вид: левый шов сверху, правый шов снизу.}\par
+\smallskip
+\begin{tikzpicture}[x=.052cm,y=.012cm,>=Stealth,font=\scriptsize]
+  \jointplanplates
+  % Поперечный шов x=30 сверху; поперечный шов x=82 доступен снизу.
+  \draw[line width=2.2pt,gray!70] (30,0)--(30,340);
+  \draw[line width=2.2pt,gray!70,dashed] (82,0)--(82,340);
+  \jointplanouterdims
+  \draw[thin,->] (7,162)--(29,162);
+  \node[rotate=90,above] at (7,162) {Сверху при $x=30$};
+  \node[jointlabel,align=center] at (56,247) {Два поперечных\\шва по 340};
+  \draw[thin,->] (100,92)--(83,92);
+  \node[above,align=center] at (101,98) {Снизу\\$x=82$};
+  \draw[jointext] (0,0)--(0,-48) (30,0)--(30,-48);
+  \draw[jointdim] (0,-37)--node[jointlabel] {30}(30,-37);
+\end{tikzpicture}\par
+\textit{План сварки: общая геометрическая длина $2\cdot340=680$.}\par
+\smallskip
+Правый шов выполняется снизу под вылетом 10 мм.\par
+Продольные швы не предусмотрены.
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}
+\centering\small\singlespacing
+\textbf{Клеевое соединение}\par
+\scriptsize Нахлёст $52\times340$; номинальная толщина клея $0{,}2$.\par
+\smallskip
+\begin{tikzpicture}[x=.075cm,y=.040cm,>=Stealth,font=\scriptsize]
+  \draw[jointpart] (0,-9) rectangle (82,0);
+  % Толщина клея увеличена только для наглядности бокового вида.
+  \draw[fill=gray!45,line width=.6pt] (30,0) rectangle (82,2);
+  \draw[jointpart] (30,2) rectangle (92,21);
+  \draw[thin,->] (12,16)--(43,1);
+  \node[above,align=center] at (12,16) {Клей $0{,}2$};
+  \draw[jointext] (0,-9)--(0,-34) (82,-9)--(82,-34);
+  \draw[jointdim] (0,-30)--node[jointlabel] {82}(82,-30);
+  \draw[jointext] (30,21)--(30,38) (92,21)--(92,38);
+  \draw[jointdim] (30,34)--node[jointlabel] {62}(92,34);
+  \draw[jointext] (0,-9)--(-14,-9) (0,0)--(-14,0);
+  \draw[jointdim] (-10,-9)--node[left] {9}(-10,0);
+  \draw[jointext] (92,2)--(107,2) (92,21)--(107,21);
+  \draw[jointdim] (103,2)--node[right] {19}(103,21);
+\end{tikzpicture}\par
+\textit{Боковой вид; толщина слоя увеличена для наглядности.}\par
+\smallskip
+\begin{tikzpicture}[x=.052cm,y=.012cm,>=Stealth,font=\scriptsize]
+  \jointplanplates
+  \fill[gray!20] (30,0) rectangle (82,340);
+  \foreach \y in {0,34,...,306}{%
+    \draw[thin,gray!55] (30,\y)--(82,\y+34);}
+  \draw[line width=.7pt] (30,0)--(30,340);
+  \draw[dashed,thin] (82,0)--(82,340);
+  \jointplanouterdims
+  \node[jointlabel,align=center] at (56,170) {Клеевая\\площадка\\$52\times340$};
+  \draw[jointext] (0,0)--(0,-48) (30,0)--(30,-48);
+  \draw[jointdim] (0,-37)--node[jointlabel] {30}(30,-37);
+\end{tikzpicture}\par
+\textit{План; площадь склейки $A=52\cdot340=17\,680$ мм$^2$.}\par
+\smallskip
+Клей нанесён по всей площади нахлёста.\par
+Суммарная толщина пакета в зоне склейки $28{,}2$.
+\end{minipage}
+\end{landscape}
+\endgroup
+
+
+
+

@@ -1,0 +1,95 @@
+{
+    "assumptions":  {
+                        "cycle":  "0..4200 N",
+                        "cycles":  2000000,
+                        "width_mm":  340,
+                        "fatigue_safety":  1.5,
+                        "gamma_Mf":  1.35
+                    },
+    "geometry":  {
+                     "overlap_start_mm":  30,
+                     "force_x_mm":  92,
+                     "group_center_mm":  56,
+                     "W1_mm3":  4590
+                 },
+    "plate":  {
+                  "root_stress_MPa":  84.183006535947712,
+                  "root_yield_safety":  4.2170031055900621,
+                  "root_Goodman_safety":  3.2895365504061158,
+                  "minimum_width_static_mm":  120.93896713615024,
+                  "minimum_width_root_fatigue_mm":  155.03703703703707,
+                  "minimum_width_net_fatigue_mm":  204.51851851851853,
+                  "net_stress_MPa":  51.169590643274852,
+                  "net_Goodman_safety":  2.7059340659340658,
+                  "actual_separating_force_with_prying_N":  1237.5,
+                  "local_strip_stress_MPa":  30.196078431372548,
+                  "combined_local_peak_MPa":  162.7313381492948,
+                  "combined_Goodman_safety":  1.7017194111008851,
+                  "upper_free_stress_MPa":  2.0531204171419262
+              },
+    "bolts":  {
+                  "row_signed_N":  [
+                                       -825,
+                                       1875
+                                   ],
+                  "sum_x2_mm2":  1568,
+                  "external_with_prying_N":  1237.5,
+                  "preload_N":  9000,
+                  "max_force_N":  11171.25,
+                  "max_stress_MPa":  305.22540983606558,
+                  "thread_torsion_Nmm":  8499.4393578074432,
+                  "torsion_stress_MPa":  160.12284163552405,
+                  "combined_equivalent_MPa":  412.40820075490683,
+                  "combined_yield_safety":  1.5518605081773105,
+                  "stress_range_MPa":  10.14344262295082,
+                  "design_range_MPa":  13.693647540983608,
+                  "FAT50_utilization":  0.27387295081967217,
+                  "remaining_clamp_N":  6333.75,
+                  "stiffness_fraction_estimate":  0.17157757730098053,
+                  "washer_bearing_MPa":  28.734701543682196,
+                  "punching_stress_MPa":  16.462589426067925,
+                  "assumed_lateral_shear_MPa":  10.444543140405631,
+                  "conservative_envelope_Q_N":  2812.5,
+                  "conservative_envelope_range_MPa":  23.053278688524589
+              },
+    "weld":  {
+                 "length_mm":  680,
+                 "center_x_mm":  56,
+                 "line_inertia_mm3":  459680,
+                 "moment_Nmm":  151200,
+                 "throat_stress_endpoints_MPa":  [
+                                                     -0.56561085972850667,
+                                                     3.5067873303167421
+                                                 ],
+                 "conservative_static_equivalent_MPa":  4.9593462028920756,
+                 "plate_stress_at_transverse_weld_MPa":  56.732026143790847,
+                 "conditional_FAT36_utilization":  2.1274509803921573
+             },
+    "rivets":  {
+                   "tensile_stress_MPa":  24.61928025952756,
+                   "yield_safety":  9.9515500622803952,
+                   "Goodman_safety_K2":  3.2654145862624748,
+                   "head_bearing_MPa":  12.236983042946289,
+                   "head_shear_MPa":  9.8477121038110251,
+                   "Goodman_required_diameter_mm":  5.4220866325960992
+               },
+    "adhesive":  {
+                     "area_mm2":  17680,
+                     "average_compression_MPa":  0.23755656108597284,
+                     "downwards_tensile_positive_endpoints_MPa":  [
+                                                                      0.74921684650191445,
+                                                                      -1.22432996867386
+                                                                  ],
+                     "downwards_tensile_peak_K3_MPa":  2.2476505395057433,
+                     "required_static_normal_strength_K3_MPa":  3.371475809258615,
+                     "required_fatigue_range_K3_MPa":  3.034328228332754
+                 },
+    "thermal":  {
+                    "alpha_per_K":  1.2E-05,
+                    "reference_delta_K":  80,
+                    "lower_free_extension_mm":  0.07872,
+                    "upper_free_extension_mm":  0.05952,
+                    "overlap_common_extension_mm":  0.04992,
+                    "fully_restrained_stress_MPa":  201.6
+                }
+}
