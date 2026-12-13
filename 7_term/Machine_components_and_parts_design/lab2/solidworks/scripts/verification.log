@@ -1,0 +1,13 @@
+﻿Ферма.SLDPRT | bytes=567474 | open_errors=0 | open_warnings=128
+SOLID BODIES: 54
+Общий_вид.SLDDRW | bytes=329736 | open_errors=0 | open_warnings=0
+VIEWS: 5
+Центральный_узел.SLDDRW | bytes=278230 | open_errors=0 | open_warnings=0
+VIEWS: 4
+Опоры.SLDDRW | bytes=240562 | open_errors=0 | open_warnings=0
+VIEWS: 5
+Сравнение_вариантов.SLDDRW | bytes=90683 | open_errors=0 | open_warnings=0
+VIEWS: 1
+Эпюры.SLDDRW | bytes=72772 | open_errors=0 | open_warnings=0
+VIEWS: 1
+FAILURES: 0

@@ -51,8 +51,6 @@
 \toprule
 \textbf{Данные задания} & \textbf{Значение} \\
 \midrule
-Источник & Задание~\cite{task} \\
-\addlinespace[3pt]
 Пролёт L & 2050 мм \\
 \addlinespace[3pt]
 Сила и её положение & F = 3750 Н; D = 840 мм от правой опоры \\
@@ -455,7 +453,7 @@ B\(-\) и B+ & Uz; продольное скольжение допускает�
 Переход к двум одиночным точечным опорам потребует изменения опорных диафрагм и повторного расчёта.
 
 
-Габарит осевого каркаса --- 2050\(\times\)300\(\times\)500 мм, предварительного блока C --- 200\(\times\)60\(\times\)100 мм. Эскизы приведены в приложении.
+Габарит осевого каркаса --- 2050\(\times\)300\(\times\)500 мм, предварительного блока C --- 200\(\times\)60\(\times\)100 мм. Чертежи конструкции и изображение 3D-модели приведены в приложении.
 
 
 \reportsection{Аналитические усилия пространственной фермы}
@@ -858,115 +856,7 @@ p_{\mathrm{bearing}}=\frac{F}{2td}=58{,}59\;\text{МПа},\qquad t=2\;\text{мм
 
 Силовой поток проходит от вилки через палец и коллектор в шесть примыкающих стержней, затем через боковые системы к четырём опорным узлам. Жёсткость соединений в стержневой постановке идеализирована.
 
-\reportsection{Построение модели в SolidWorks}
 
-1. В миллиметрах задать оси x вдоль пролёта, y поперёк, z вверх. Создать семь узлов из раздела 6 и 15 линий стержней. Назначить профиль 20\(\times\)20\(\times\)2 мм; радиусы и характеристики A, I уточнить по сортаменту.
-
-
-\begin{center}
-\begingroup\small\singlespacing
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=0.879993\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.040002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.040002\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.040002\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Стержни} & \textbf{Кол.} & \textbf{Осевые длины мм} & \textbf{Ориентир до грани блока C} \\
-\midrule
-A\(\pm\)C & 2 & 1219,262 & 1118,497 мм \\
-\addlinespace[3pt]
-CB\(\pm\) & 2 & 853,288 & 751,706 мм \\
-\addlinespace[3pt]
-A\(\pm\)O\(\pm\) & 2 & 1309,236 & До узловых осей \\
-\addlinespace[3pt]
-B\(\pm\)O\(\pm\) & 2 & 977,548 & До узловых осей \\
-\addlinespace[3pt]
-CO\(\pm\) & 2 & 522,015 & 469,814 мм \\
-\addlinespace[3pt]
-A\(-\)A+, B\(-\)B+, O\(-\)O+ & 3 & 300,000 & До узловых осей \\
-\addlinespace[3pt]
-A\(-\)B\(-\), A+B+ & 2 & 2050,000 & До узловых осей \\
-\addlinespace[3pt]
-Коллектор C & 15 & 200,000 & Сетка 3\(\times\)5; блок 200\(\times\)60\(\times\)100 \\
-\bottomrule
-\end{tabularx}
-\endgroup
-\end{center}
-
-2. Создать коллектор из 15 отрезков с центром C и подрезать примыкающие трубы по его граням. Длины в таблице геометрические; подрезки, сварочные зазоры и припуски назначаются при детализации стыков.
-
-
-3. Задать отверстие Ø16,5 по оси y через C, палец Ø16 и внешнюю двустороннюю вилку для приложения нагрузки.
-
-
-4. Задать две поперечные опорные линии A и B с четырьмя шарнирами и удержанием при отрыве. На B сохранить продольное скольжение.
-
-
-5. Воспроизвести осевую схему со связями раздела 6 для F вниз, F вверх и веса. Контрольные значения: |NBO|=2163,72 Н, |NCO|=1957,56 Н, Uz,C,F\(\approx\)\(-\)0,274 мм. При детализации заменить центральную зону коллектором с оболочками стенок 2 мм, швами и контактами вилки и пальца.
-
-
-6. Сравнить напряжения и перемещения до и после детализации узлов. Проверить сходимость сетки; единичный пик в остром углу не считать пределом усталости.
-
-
-Файлы \texttt{data/nodes.csv} и \texttt{data/members.csv} содержат координаты, связи, осевые длины, NF, NG и размахи.
-
-
-\reportsection{Сопоставление и выбор}
-
-\begin{center}
-\begingroup\small\singlespacing
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=1.740004\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.720003\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.899994\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.899994\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.720003\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.020001\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Схема} & \textbf{m труб кг} & \textbf{\(\sigma\)max МПа} & \textbf{\(\Delta\)\(\sigma\) МПа} & \textbf{fC мм} & \textbf{Результат} \\
-\midrule
-Балка 1 труба & 2,32 & 2369 & 4723,8 & >381 & Нет \\
-\addlinespace[3pt]
-Балка 4 трубы & 9,27 & 235,6 & 465,6 & 9,53 & Нет \\
-\addlinespace[3pt]
-Балка 14 труб & 32,44 & 20,53 & 39,40 & 0,239 & Нет FAT 50 \\
-\addlinespace[3pt]
-Балка 15 труб & 34,76 & 17,95 & 34,33 & 0,195 & Условно \\
-\addlinespace[3pt]
-Плоская ферма & 5,47 & 31,73 & 60,10 & 0,665 & Нет FAT 50 \\
-\addlinespace[3pt]
-Пространственная ферма & 16,69 & 17,12 & 30,05 & 0,281 & Условно \\
-\addlinespace[3pt]
-Две рамы Виренделя & 16,05 & 245,74 & 481,60 & 10,106 & Нет \\
-\bottomrule
-\end{tabularx}
-\endgroup
-\end{center}
-
-{\small Указана масса основных труб. С коллектором 3,39 кг и резервом 1 кг масса пространственной фермы равна 21,08 кг; масса балки со швами и резервом 1 кг --- около 36,66 кг. Боковое раскрепление плоской фермы не учтено. Для ферм \(\sigma\)max включает местный изгиб от веса, но не напряжения в узлах.\par}
-
-\textbf{Балка.} При условном FAT 50 минимальную массу имеет балка из 15 слоёв. Результат предполагает совместную работу труб через 57,4 м швов.
-
-
-\textbf{Ферма.} Пространственная схема предпочтительнее плоской, не проходящей условную усталость. Высота 500 мм уменьшает усилия при умеренных габаритах. Выбор относится к двум рассмотренным схемам.
-
-
-\textbf{Общий выбор.} Выбрана пространственная ферма: она легче подходящей балки, имеет малый прогиб и достаточные запасы по статике и предварительной устойчивости. Рама без раскосов не проходит при цикле \(\pm\)3750 Н.
-
-
-\textbf{Условия окончательного выбора.} Для фермы требуется номинальный FAT не ниже 40,57 МПа при принятом Nreq и коэффициенте. Применимость критерия к коллектору, пальцу, опорам и швам требует проверки; при FAT 36 обе условно подходящие схемы нуждаются в переработке.
-
-
-\reportsection{Проверяемость расчёта и источники}
-
-Пространственная ферма проверена методом сил и равновесием узлов, затем матричным расчётом осевых элементов. Для единичного вектора $\mathbf t$ и длины $\ell$
-\[
- \mathbf k_e=\frac{EA}{\ell}
- \begin{bmatrix}
- \mathbf t\mathbf t^{\mathsf T}&-\mathbf t\mathbf t^{\mathsf T}\\
- -\mathbf t\mathbf t^{\mathsf T}&\mathbf t\mathbf t^{\mathsf T}
- \end{bmatrix},\qquad
- N_e=\frac{EA}{\ell}\mathbf t^{\mathsf T}(\mathbf u_j-\mathbf u_i).
-\]
-После сборки решается $\mathbf K_{ff}\mathbf u_f=\mathbf P_f$.
-Аналитические и численные NF совпадают в пределах округления.
-
-
-Энергетическая проверка даёт fC=\(\Sigma\)(NF\textsuperscript{2}\(\ell\))/(EAF)=0,273907 мм. Вес распределён поровну на концы стержней с дополнительной оценкой изгиба q\(\perp\)\(\ell\)\textsuperscript{2}/8. Проверены реакции и равновесие узлов. Постановка рамного расчёта приведена в разделе «Рама без раскосов».
 
 
 \begin{center}
@@ -989,17 +879,30 @@ $|u_{z,C,F}|$, мм & $0{,}273907$ & $0{,}273907$\\
 
 \appendix
 \begin{landscape}
-\section{Размерные эскизы и эпюры}
-В приложении приведены эскизы конструкции и эпюры балки. Предварительные размеры пальца и блока соответствуют разделу «Узлы и передача нагрузки».
+\section{Чертежи и 3D-модель конструкции}
 \begin{center}
-\includegraphics[page=1,trim=0 52bp 0 0,clip,width=\linewidth,height=.76\textwidth,keepaspectratio]{sketches.pdf}
+\includegraphics[width=\linewidth,height=.76\textwidth,keepaspectratio]{3d_model.png}
+\par\medskip
+Общий вид пространственной фермы в SolidWorks.
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[page=2,trim=0 52bp 0 0,clip,width=\linewidth,height=.94\textwidth,keepaspectratio]{sketches.pdf}
+\includegraphics[page=1,width=\linewidth,height=.94\textwidth,keepaspectratio]{Общий_вид.pdf}
 \end{center}
 \clearpage
 \begin{center}
-\includegraphics[page=3,trim=0 52bp 0 0,clip,width=\linewidth,height=.94\textwidth,keepaspectratio]{sketches.pdf}
+\includegraphics[page=1,width=\linewidth,height=.94\textwidth,keepaspectratio]{Центральный_узел.pdf}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[page=1,width=\linewidth,height=.94\textwidth,keepaspectratio]{Опоры.pdf}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[page=1,width=\linewidth,height=.94\textwidth,keepaspectratio]{Сравнение_вариантов.pdf}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[page=1,width=\linewidth,height=.94\textwidth,keepaspectratio]{Эпюры.pdf}
 \end{center}
 \end{landscape}
