@@ -1,0 +1,6 @@
+﻿Truss_39.SLDPRT / SOLIDWORKS Design 2026 / reopened
+Material: S235 - Lab2; CAD mass including fixtures: 21.5284052187673 kg
+Global variables: 205
+Max delta vs. truss FE: N 4.9099E-10 N, Uz 2.2767E-10 mm, Rz 3.8995E-10 N, stress 4.4642E-10 MPa.
+F = 3750 N; Uz down/up: -0.28062447820116 / 0.267189475227668 mm
+Nominal BO range: 30.0516520038992 MPa; pin equivalent upper bound: 154.715950302155 MPa

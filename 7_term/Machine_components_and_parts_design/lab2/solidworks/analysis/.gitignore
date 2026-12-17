@@ -1,0 +1,7 @@
+# SOLIDWORKS locks and unpacked solver files. Keep the CWR archives and logs/.
+~$*
+/Simulation/PerformanceLog.txt
+/Simulation/*-Static [12]/
+/Simulation/*-Static [12].*
+!/Simulation/*-Static [12].CWR
+__pycache__/

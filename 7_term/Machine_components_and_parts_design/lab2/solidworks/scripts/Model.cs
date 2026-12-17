@@ -201,7 +201,7 @@ public static class Lab2Model
         Put(pin,"Pin",.72,.72,.74);
         Collar("Pin_retaining_collar",1210,38.5,8.2,12,8);
 
-        // External educational fixtures. A: circular bearings. B: closed X slots.
+        // External fixtures. A: circular bearings. B: closed X slots.
         // Their axes remain at the seven-node calculation coordinates.
         for(int ix=0;ix<2;ix++) {
             double x=ix==0?0:2050;
@@ -223,13 +223,13 @@ public static class Lab2Model
         StopWashers();
         AddAxisSketch();
         CustomPropertyManager properties=doc.Extension.get_CustomPropertyManager("");
-        properties.Add3("Description",30,"Пространственная ферма. ЛР2, вариант 39",1);
+        properties.Add3("Description",30,"Пространственная ферма. ЛР 2",1);
         properties.Add3("Profile",30,"Труба 20x20x2 мм",1);
         properties.Add3("Span_mm",30,"2050",1);
         properties.Add3("Width_between_axes_mm",30,"300",1);
         properties.Add3("Depth_between_axes_mm",30,"500",1);
-        properties.Add3("Design_status",30,"Учебная геометрия; узлы, вилка и опоры требуют проверки прочности и усталости",1);
-        properties.Add3("External_fixture",30,"Опорные стойки и вилка — внешняя оснастка; размеры предварительные",1);
+        properties.Add3("Design_status",30,"Расчёт в SOLIDWORKS Simulation выполнен в отдельной балочной модели",1);
+        properties.Add3("External_fixture",30,"Опорные стойки и вилка входят в состав внешней оснастки",1);
         properties.Add3("Frame_end_stock",30,"Продольные трубы AB: 2100 мм, припуски по 25 мм за осями опор",1);
         doc.ForceRebuild3(false);
         doc.ShowNamedView2("*Isometric",7);
