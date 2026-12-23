@@ -1,0 +1,69 @@
+22:51:17 34.5.2 Parts 3,8,11,4,5
+22:51:17 Start 3 Шестерня z28 m0,5
+22:51:27 03 bodies=1 z=0.0000..6.0000 V=884.462 mm3
+22:51:28 Saved КУДМ.38.003.SLDPRT w=0
+22:51:28 Start 8 Пружина
+22:51:30 ERROR 8 System.InvalidOperationException: 008: ShowConfiguration2 (24)
+   at Reducer.Spring()
+   at Reducer.BuildPart(Int32 n)
+   at Reducer.Run(String dir, String stage, String numbers)
+22:51:30 Start 11 Вал-шестерня z28 m0,3
+22:51:42 11 bodies=1 z=-27.0000..7.0000 V=1139.563 mm3
+22:51:43 Saved КУДМ.38.011.SLDPRT w=0
+22:51:43 Start 4 Колесо z70 m0,5
+22:51:52 04 bodies=1 z=0.0000..6.0000 V=5617.606 mm3
+22:51:53 Saved КУДМ.38.004.SLDPRT w=0
+22:51:54 Start 5 Колесо z224 m0,3
+22:52:17 05 bodies=1 z=0.0000..6.0000 V=17911.329 mm3
+22:52:18 Saved КУДМ.38.005.SLDPRT w=0
+22:52:44 34.5.2 Parts 1,2,6,7,8,9,10,12,13,14,15,16,17,18,19
+22:52:44 Start 1 Плата
+22:52:52 ERROR 1 System.InvalidOperationException: 001, зенковки: volume=174260.086019636, expected 174312.544333765 mm3
+   at Reducer.CaseParts.CheckVolume(String title, Double expected)
+   at Reducer.CaseParts.Plate()
+22:52:52 Start 2 Кожух
+22:52:55 02 bodies=1 z=0.0000..26.0000 V=68459.224 mm3
+22:52:56 Saved КУДМ.38.002.SLDPRT w=0
+22:52:56 Start 6 Вал выходной
+22:53:04 06 bodies=1 z=-16.0000..61.0000 V=7783.195 mm3
+22:53:05 Saved КУДМ.38.006.SLDPRT w=0
+22:53:05 Start 7 Диск нажимной
+22:53:07 07 bodies=1 z=0.0000..6.0000 V=4326.143 mm3
+22:53:08 Saved КУДМ.38.007.SLDPRT w=0
+22:53:08 Start 8 Пружина
+22:53:13 08 bodies=1 z=0.0000..19.0000 V=1516.605 mm3
+22:53:14 Saved КУДМ.38.008.SLDPRT w=0
+22:53:14 Start 9 Шайба опорная
+22:53:16 09 bodies=1 z=0.0000..3.5000 V=824.354 mm3
+22:53:17 Saved КУДМ.38.009.SLDPRT w=0
+22:53:17 Start 10 Поводок
+22:53:19 10 bodies=1 z=0.0000..8.0000 V=4366.695 mm3
+22:53:20 Saved КУДМ.38.010.SLDPRT w=0
+22:53:20 Start 12 ISO 7046-1 M2×6
+22:53:21 12 bodies=1 z=0.0000..6.0000 V=22.793 mm3
+22:53:21 Saved 12 ISO 7046-1 M2×6.SLDPRT w=0
+22:53:22 Start 13 ISO 4762 M3×35
+22:53:22 13 bodies=1 z=0.0000..38.0000 V=310.219 mm3
+22:53:23 Saved 13 ISO 4762 M3×35.SLDPRT w=0
+22:53:23 Start 14 ISO 8673 M8×1
+22:53:24 14 bodies=1 z=0.0000..6.8000 V=646.598 mm3
+22:53:25 Saved 14 ISO 8673 M8×1.SLDPRT w=0
+22:53:25 Start 15 ISO 8734 2×28
+22:53:26 15 bodies=1 z=-1.0000..1.0000 V=86.473 mm3
+22:53:27 Saved 15 ISO 8734 2×28.SLDPRT w=0
+22:53:27 Start 16 ISO 8734 4×16
+22:53:28 16 bodies=1 z=0.0000..16.0000 V=199.185 mm3
+22:53:28 Saved 16 ISO 8734 4×16.SLDPRT w=0
+22:53:29 Start 17 SKF 626-2Z
+22:53:29 17 bodies=3 z=0.0000..6.0000 V=1457.985 mm3
+22:53:30 Saved 17 SKF 626-2Z.SLDPRT w=0
+22:53:30 Start 18 SKF 608-2Z
+22:53:31 18 bodies=3 z=0.0000..7.0000 V=2207.215 mm3
+22:53:32 Saved 18 SKF 608-2Z.SLDPRT w=0
+22:53:32 Start 19 maxon RE 25 №118752
+22:53:33 19 bodies=7 z=-74.2000..8.8000 V=27108.894 mm3
+22:53:34 Saved 19 maxon RE 25 №118752.SLDPRT w=0
+16:56:28 34.5.2 Parts 1
+16:56:30 Start 1 Плата
+16:56:45 01 bodies=1 z=-16.0000..0.0000 V=173737.332 mm3
+16:56:46 Saved КУДМ.38.001.SLDPRT w=0

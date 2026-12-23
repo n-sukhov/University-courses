@@ -1,0 +1,107 @@
+% !TeX root = main.tex
+% Оформление курсового проекта по ГОСТ 7.32–2017.
+\makeatletter
+% Вторая и последующие строки записи начинаются под её наименованием.
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{1.55em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1em}{2.45em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{2em}{3.45em}}
+\renewcommand{\@dotsep}{3.1}
+\newcommand{\structheading}[1]{%
+  \clearpage
+  \phantomsection
+  {\centering\normalfont\bfseries #1\par}\nobreak
+  \vspace{.75\baselineskip}\nobreak}
+\newcommand{\structsection}[1]{%
+  \structheading{#1}\addcontentsline{toc}{section}{#1}}
+\renewcommand{\tableofcontents}{%
+  \structheading{СОДЕРЖАНИЕ}%
+  \pdfbookmark[1]{СОДЕРЖАНИЕ}{contents}%
+  \@starttoc{toc}}
+
+% ГОСТ 7.32, пп. 6.5 и 6.6. Внешняя нумерация сквозная.
+\def\pz@table{table}
+\long\def\@makecaption#1#2{%
+  \begingroup\setstretch{1}\normalfont\normalsize
+  \parindent=0pt\relax
+  \ifx\@captype\pz@table
+     \raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 Таблица~\thetable~--- #2\par\nobreak\vskip 5pt
+  \else
+     \nobreak\vskip 6pt\centering
+     \hyphenpenalty=10000\exhyphenpenalty=10000
+     Рисунок~\thefigure~--- #2\par
+  \fi
+  \endgroup}
+
+% Арабские номера источников с точкой в списке и в квадратных скобках
+% при ссылке на источник. Счётчик сохранён отдельно от списков enumerate.
+\newcounter{pzsource}
+\renewcommand{\@biblabel}[1]{#1.}
+\renewenvironment{thebibliography}[1]{%
+  \structsection{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}%
+  \list{\@biblabel{\@arabic\c@enumiv}}{%
+    \settowidth{\labelwidth}{\@biblabel{#1}}%
+    \renewcommand{\makelabel}[1]{##1\hfil}%
+    \setlength{\labelsep}{.5em}%
+    \setlength{\leftmargin}{\dimexpr1.25cm+\labelwidth+\labelsep\relax}%
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}%
+    \usecounter{enumiv}%
+    \let\p@enumiv\@empty
+    \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+    \setlength{\rightskip}{0pt plus 2em}\setlength{\parfillskip}{0pt plus 1fil}%
+    \clubpenalty10000\widowpenalty10000\relax
+}{\setcounter{pzsource}{\value{enumiv}}\endlist}
+% Дополнительные места переноса для адресов электронных изданий.
+\g@addto@macro\UrlBreaks{\do\-\do\_\do\?\do\&\do\=\do\/}
+
+% Объём реферата вычисляется после вывода последнего физического листа.
+\newcommand{\pzstats}[4]{%
+  \gdef\pzpages{#1}\gdef\pzfigures{#2}\gdef\pztables{#3}\gdef\pzsources{#4}}
+\pzstats{0}{0}{0}{0}
+\AddToHook{enddocument/afterlastpage}{%
+  \immediate\write\@auxout{\string\pzstats{\the\ReadonlyShipoutCounter}%
+      {\arabic{figure}}{\arabic{table}}{\arabic{pzsource}}}}
+\makeatother
+
+% Пояснения к формулам, ГОСТ 7.32–2017, п. 6.8.
+\newenvironment{symbols}{%
+  \par\nopagebreak[4]%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \def\item[##1]{\ifvmode\else\par\fi
+     \hangindent=2.55cm\hangafter=1\noindent
+     \makebox[1cm][l]{\pzwhere}##1~---\nobreakspace
+     \def\pzwhere{}\ignorespaces}%
+  \def\pzwhere{где}%
+  \ignorespaces
+}{\par}
+% Склонение слова «источник» в реферате.
+\ExplSyntaxOn
+\NewDocumentCommand{\pzsourceword}{m}{
+  \int_set:Nn \l_tmpa_int {\int_mod:nn {#1}{100}}
+  \int_compare:nNnTF {\l_tmpa_int} < {11}
+    {\pz_source_ending:n {#1}}
+    {
+      \int_compare:nNnTF {\l_tmpa_int} > {14}
+        {\pz_source_ending:n {#1}} {источников}
+    }
+}
+\cs_new:Npn \pz_source_ending:n #1 {
+  \int_case:nnF {\int_mod:nn {#1}{10}} {
+    {1}{источник}
+    {2}{источника}
+    {3}{источника}
+    {4}{источника}
+  } {источников}
+}
+\ExplSyntaxOff
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{\baselineskip}
+  \setlength{\belowdisplayskip}{\baselineskip}
+  \setlength{\abovedisplayshortskip}{\baselineskip}
+  \setlength{\belowdisplayshortskip}{\baselineskip}
+  \setlength{\intextsep}{.6\baselineskip}
+  \setlength{\textfloatsep}{.7\baselineskip}
+  \setlength{\floatsep}{.6\baselineskip}
+  \clubpenalty=4000\widowpenalty=4000\displaywidowpenalty=4000
+}

@@ -1,0 +1,55 @@
+% !TeX root = main.tex
+% Пункты 5.2.2, 6.10 и приложение Г ГОСТ 7.32–2017.
+% Учебный проект. Регистрационные сведения заполняют только при их наличии.
+% Должности согласующих лиц, подписи, расшифровки и даты заполняют при согласовании.
+\newcommand{\pzapproval}[1]{%
+  \begin{minipage}[t]{.455\linewidth}
+    \raggedright #1\par
+    \vspace{4mm}
+    \hrulefill\par
+    \vspace{1mm}
+    \hrulefill\par
+    \vspace{2mm}
+    \rule{20mm}{.4pt}\hfill\rule{44mm}{.4pt}\par
+    \vspace{1mm}
+    \rule{7mm}{.4pt}.\rule{7mm}{.4pt}.\rule{15mm}{.4pt}\hfill М.\,П.\par
+  \end{minipage}}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \setstretch{1}
+  {\centering
+    \ministry\par
+    \university\par
+    \faculty\par}
+  \vspace{\baselineskip}
+
+  \noindent УДК \udc\par
+  \noindent Рег. № НИР \rule{46mm}{.4pt}\par
+  \noindent Рег. № отчёта \rule{42mm}{.4pt}\par
+  \vspace{\baselineskip}
+
+  \noindent\pzapproval{СОГЛАСОВАНО}\hfill\pzapproval{УТВЕРЖДАЮ}\par
+  \vspace{\baselineskip}
+
+  {\centering
+    ОТЧЕТ\\О НАУЧНО-ИССЛЕДОВАТЕЛЬСКОЙ РАБОТЕ\par
+    \vspace{.7\baselineskip}
+    \worktype\par
+    по дисциплине «\subject»\par
+    \vspace{\baselineskip}
+    \MakeUppercase{\projectname}\par
+    (заключительный)\par
+    \vspace{.6\baselineskip}
+    \projectcode\par
+    Вариант \variant\par}
+  \vfill
+
+  \noindent\begin{tabularx}{\linewidth}{@{}Xc@{\hspace{14mm}}l@{}}
+    Преподаватель & \rule{34mm}{.4pt} & \teacher \\[.95cm]
+    Исполнитель, студент группы \group & \rule{34mm}{.4pt} & \studentname
+  \end{tabularx}\par
+  \vfill
+  {\centering \city\ \reportyear\par}
+\end{titlepage}
+% В классе article окружение titlepage сбрасывает счётчик страниц.
+\setcounter{page}{2}

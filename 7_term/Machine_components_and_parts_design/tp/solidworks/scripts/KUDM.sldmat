@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<mstns:materials xmlns:mstns="http://www.solidworks.com/sldmaterials" xmlns:sldcolorswatch="http://www.solidworks.com/sldcolorswatch" version="2008.03">
+<curves id="curve0"><point x="1" y="1"/><point x="2" y="1"/><point x="3" y="1"/></curves>
+<classification name="КУДМ">
+<material name="Д16-Т" description="Д16-Т" matid="3800" propertysource="Расчёт массы">
+<xhatch name="DIN 201 steel and steel cast iron" angle="0" scale="1"/>
+<swatchcolor RGB="91A8B9"><sldcolorswatch:Optical Ambient="0.5" Transparency="0" Diffuse="0.8" Specularity="0.2" Shininess="0.21" Emission="0"/></swatchcolor>
+<physicalproperties><DENS displayname="Mass density" value="2780"/></physicalproperties>
+</material>
+<material name="40Х" description="40Х" matid="3801" propertysource="Расчёт массы">
+<xhatch name="DIN 201 steel and steel cast iron" angle="0" scale="1"/>
+<swatchcolor RGB="91A8B9"><sldcolorswatch:Optical Ambient="0.5" Transparency="0" Diffuse="0.8" Specularity="0.2" Shininess="0.21" Emission="0"/></swatchcolor>
+<physicalproperties><DENS displayname="Mass density" value="7850"/></physicalproperties>
+</material>
+<material name="Сталь 45" description="Сталь 45" matid="3802" propertysource="Расчёт массы">
+<xhatch name="DIN 201 steel and steel cast iron" angle="0" scale="1"/>
+<swatchcolor RGB="91A8B9"><sldcolorswatch:Optical Ambient="0.5" Transparency="0" Diffuse="0.8" Specularity="0.2" Shininess="0.21" Emission="0"/></swatchcolor>
+<physicalproperties><DENS displayname="Mass density" value="7850"/></physicalproperties>
+</material>
+<material name="А-1-П-2,5" description="А-1-П-2,5" matid="3803" propertysource="Расчёт массы">
+<xhatch name="DIN 201 steel and steel cast iron" angle="0" scale="1"/>
+<swatchcolor RGB="91A8B9"><sldcolorswatch:Optical Ambient="0.5" Transparency="0" Diffuse="0.8" Specularity="0.2" Shininess="0.21" Emission="0"/></swatchcolor>
+<physicalproperties><DENS displayname="Mass density" value="7850"/></physicalproperties>
+</material>
+<material name="Сталь" description="Сталь" matid="3804" propertysource="Расчёт массы">
+<xhatch name="DIN 201 steel and steel cast iron" angle="0" scale="1"/>
+<swatchcolor RGB="91A8B9"><sldcolorswatch:Optical Ambient="0.5" Transparency="0" Diffuse="0.8" Specularity="0.2" Shininess="0.21" Emission="0"/></swatchcolor>
+<physicalproperties><DENS displayname="Mass density" value="7850"/></physicalproperties>
+</material>
+</classification></mstns:materials>

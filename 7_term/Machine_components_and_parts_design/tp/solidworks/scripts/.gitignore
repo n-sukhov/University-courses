@@ -1,0 +1,8 @@
+deps/
+tmp/
+__pycache__/
+ezdxf/
+logs/cache/
+*.pyc
+*.png
+
